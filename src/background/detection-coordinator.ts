@@ -463,7 +463,7 @@ export class DetectionCoordinator {
         availability: 'error',
         reason: status === 403 || status === 401
           ? 'Access to the stream was refused. It may require a login or the link expired – reload the page and press Refresh.'
-          : "The stream manifest couldn't be loaded. The site may block access from extensions.",
+          : "The stream playlist couldn't be loaded. Reload the page, start the video, then press Refresh. Some sites block access from extensions.",
         variants: [],
         childUrls: [],
       };

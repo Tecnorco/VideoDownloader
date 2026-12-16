@@ -5,7 +5,7 @@
  */
 import { createRouter, type Request } from '../shared/messaging';
 import type { RawCandidate } from '../shared/types';
-import { debounce, randomId } from '../shared/utilities';
+import { debounce, fetchPlayerStyle, randomId } from '../shared/utilities';
 import { userError } from '../shared/errors';
 import { isHttpUrl } from '../shared/url-classifier';
 import { collectDom, DomObserver } from './dom-observer';
@@ -77,7 +77,7 @@ export function createDetector(): DetectorInstance {
         // Used only for manifests (.m3u8/.mpd) the page itself loaded and the extension
         // couldn't read due to CORS. Runs with the page's own origin; nothing is sent elsewhere.
         if (!isHttpUrl(url)) throw userError('INVALID_URL');
-        const res = await fetch(url, { credentials: 'include' });
+        const res = await fetchPlayerStyle(url, { cache: 'no-store' });
         if (!res.ok) throw userError('INACCESSIBLE', `Manifest request failed (${res.status}).`);
         const len = Number(res.headers.get('content-length') ?? 0);
         if (len > MAX_FETCH_TEXT) throw userError('UNSUPPORTED_STREAM', 'Manifest is too large.');
