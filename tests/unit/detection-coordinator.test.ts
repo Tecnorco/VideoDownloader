@@ -35,6 +35,41 @@ describe('DetectionCoordinator', () => {
     expect(onChange).toHaveBeenCalled();
   });
 
+  it('"Clear list" hides detected videos, keeps them hidden on re-report, and still shows new ones', async () => {
+    const { c, onChange } = makeCoordinator();
+    await c.ingest(1, [vid('https://a.test/one.mp4'), { url: 'blob:https://a.test/x', source: 'dom', groupKey: 'player' }], { frameId: 0 });
+    onChange.mockClear();
+    const cleared = await c.clearItems(1);
+    expect(cleared.items).toHaveLength(0);
+    expect(cleared.cleared).toBe(true);
+    expect(downloadableCount(cleared)).toBe(0);
+    expect(onChange).toHaveBeenCalled(); // badge update
+
+    // The page reports the same videos again (periodic rescan, popup reopened): still hidden.
+    let s = await c.ingest(1, [vid('https://a.test/one.mp4'), { url: 'blob:https://a.test/x', source: 'dom', groupKey: 'player' }], { frameId: 0 });
+    expect(s.items).toHaveLength(0);
+
+    // A new video appears on the page.
+    s = await c.ingest(1, [vid('https://a.test/two.mp4')], { frameId: 0 });
+    expect(s.items.map((i) => i.url)).toEqual(['https://a.test/two.mp4']);
+
+    // Refresh (reset) brings everything back.
+    await c.reset(1);
+    s = await c.ingest(1, [vid('https://a.test/one.mp4')], { frameId: 0 });
+    expect(s.items.map((i) => i.url)).toEqual(['https://a.test/one.mp4']);
+    expect(s.cleared).toBeFalsy();
+  });
+
+  it('a new page in the tab forgets what was cleared', async () => {
+    const { c } = makeCoordinator();
+    await c.ingest(1, [vid('https://a.test/one.mp4')], { frameId: 0, docId: 'doc1', pageUrl: 'https://a.test/' });
+    await c.clearItems(1);
+    await c.navigationStarted(1, 'https://a.test/');
+    const s = await c.ingest(1, [vid('https://a.test/one.mp4')], { frameId: 0, docId: 'doc2', pageUrl: 'https://a.test/' });
+    expect(s.items).toHaveLength(1);
+    expect(s.cleared).toBe(false);
+  });
+
   it('groups <source> alternatives of one player into variants, best first', async () => {
     const { c } = makeCoordinator();
     const s = await c.ingest(1, [

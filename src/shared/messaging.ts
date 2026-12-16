@@ -49,6 +49,7 @@ export type Request =
   // popup / options → service worker
   | { type: 'POPUP_OPEN'; tabId: number }
   | { type: 'REFRESH'; tabId: number; force?: boolean }
+  | { type: 'CLEAR_VIDEOS'; tabId: number }
   | { type: 'GET_JOBS' }
   | { type: 'START_DOWNLOAD'; tabId: number; videoId: string; variantId?: string; postProcess?: PostProcess }
   | { type: 'PAUSE'; jobId: string }
@@ -79,6 +80,7 @@ export type RequestOf<K extends RequestType> = Extract<Request, { type: K }>;
 export interface ResponseMap {
   POPUP_OPEN: PopupData;
   REFRESH: TabDetectionState;
+  CLEAR_VIDEOS: TabDetectionState;
   GET_JOBS: DownloadJob[];
   START_DOWNLOAD: { jobId: string };
   PAUSE: void;

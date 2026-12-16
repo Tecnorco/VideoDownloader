@@ -13,7 +13,7 @@ analytics or tracking.
 | Area | What you get |
 |---|---|
 | Detection | DOM scan (`<video>`, `<source>`, lazy `data-src`, direct links, `og:video`), MutationObserver for dynamic players, Resource Timing, `webRequest` headers (opt-in). False-positive filtering: ad hosts, segments, tiny files, decorative preview loops. |
-| Indicator | Per-tab badge count and coloured icon, live updates, manual refresh. |
+| Indicator | Per-tab badge count and coloured icon, live updates, manual refresh. **Clear list** hides the videos found so far (new ones still appear; Refresh shows all again). |
 | Popup | 380 px, light/dark theme. Each video shows a thumbnail, title, site, format, resolution, size, quality picker, Download button and a menu (copy link, audio as MP3/M4A, original audio track, convert to MP4, open in new tab). Unavailable items (DRM, encrypted, live, blob-only) are explained instead of hidden. |
 | Streams | HLS master/media playlists (TS and fMP4, byte ranges, alternate audio). DASH SegmentTemplate/Timeline/List/Base. Segments are fetched in parallel with retries, then remuxed/merged to MP4 without re-encoding. |
 | Downloads | Persistent queue with a concurrency limit. Start, pause/resume, cancel, retry (picks up a refreshed URL), progress %, speed, ETA. Completion/failure notifications, Open / Show in folder. Survives popup closing and service-worker restarts. |

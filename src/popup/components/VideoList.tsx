@@ -10,6 +10,7 @@ interface Props {
   processingAvailable: boolean;
   onDownload(videoId: string, variantId: string | undefined, post?: PostProcess): Promise<void>;
   onToast(msg: string): void;
+  onClear(): void;
 }
 
 const UNAVAILABLE_TITLE: Record<string, string> = {
@@ -21,12 +22,16 @@ const UNAVAILABLE_TITLE: Record<string, string> = {
   error: "Couldn't load stream",
 };
 
-export function VideoList({ videos, settings, jobs, processingAvailable, onDownload, onToast }: Props) {
+export function VideoList({ videos, settings, jobs, processingAvailable, onDownload, onToast, onClear }: Props) {
   const ok = videos.filter((v) => v.availability === 'ok' || v.availability === 'pending');
   const blocked = videos.filter((v) => v.availability !== 'ok' && v.availability !== 'pending');
   const [showBlocked, setShowBlocked] = useState(ok.length === 0);
   return (
     <>
+      <div className="section-head">
+        <span>On this page</span>
+        <button className="link-btn" onClick={onClear} title="Hide these videos. New ones still appear; Refresh shows all again." data-testid="clear-videos">Clear list</button>
+      </div>
       {ok.length > 0 && (
         <ul className="video-list" aria-label="Detected videos">
           {ok.map((v) => (

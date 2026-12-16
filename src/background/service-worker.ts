@@ -175,6 +175,7 @@ const router = createRouter(
       };
     },
     REFRESH: ({ tabId, force }) => scanTab(tabId, { reset: true, force }),
+    CLEAR_VIDEOS: ({ tabId }) => coordinator.clearItems(tabId),
     GET_JOBS: async () => {
       await downloads.init();
       return downloads.list();

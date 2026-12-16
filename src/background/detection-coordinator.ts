@@ -158,6 +158,22 @@ export class DetectionCoordinator {
     });
   }
 
+  /**
+   * "Clear list": hide everything detected so far on this page. The same videos stay hidden when
+   * the page reports them again; new ones still appear. Refresh or navigation brings all back.
+   */
+  async clearItems(tabId: number): Promise<TabDetectionState> {
+    return this.withLock(tabId, async () => {
+      const state = await this.getTab(tabId);
+      const hidden = state.items.flatMap((i) => [i.id, canonicalUrl(i.url), ...i.variants.map((v) => canonicalUrl(v.url))]);
+      state.suppressedUrls = [...new Set([...state.suppressedUrls, ...hidden])].slice(-2000);
+      state.items = [];
+      state.cleared = true;
+      await this.save(state);
+      return state;
+    });
+  }
+
   async removeTab(tabId: number): Promise<void> {
     this.cache.delete(tabId);
     this.forced.delete(tabId);
@@ -187,6 +203,7 @@ export class DetectionCoordinator {
     const since = state.navStartedAt ?? Date.now();
     state.items = state.items.filter((i) => i.detectedAt >= since);
     state.suppressedUrls = [];
+    state.cleared = false;
     state.pageTitle = '';
   }
 
@@ -262,6 +279,8 @@ export class DetectionCoordinator {
         else this.upsertManifest(state, { ...c, url }, kind, fallbackTitle, ctx.frameId);
       }
 
+      // Items cleared by the user (blob players and <video> groups are keyed by id, not URL).
+      state.items = state.items.filter((i) => !suppressed.has(i.id));
       this.finalize(state, settings);
       if (JSON.stringify(state.items) !== before) await this.save(state);
       else this.deps.onChange(tabId, state);

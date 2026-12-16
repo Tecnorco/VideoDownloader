@@ -105,6 +105,8 @@ export interface TabDetectionState {
   docId?: string;
   /** When the last navigation in this tab started. */
   navStartedAt?: number;
+  /** The user pressed "Clear list": what was detected so far stays hidden until Refresh or navigation. */
+  cleared?: boolean;
 }
 
 export type JobState =
