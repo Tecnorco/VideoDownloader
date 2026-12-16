@@ -11,6 +11,7 @@ export const cancelJob = (jobId: string) => sendMessage({ type: 'CANCEL', jobId 
 export const retryJob = (jobId: string) => sendMessage({ type: 'RETRY', jobId });
 export const removeJob = (jobId: string) => sendMessage({ type: 'REMOVE_JOB', jobId });
 export const clearFinished = () => sendMessage({ type: 'CLEAR_FINISHED' });
+export const clearVideos = (tabId: number) => sendMessage({ type: 'CLEAR_VIDEOS', tabId });
 
 /** chrome.downloads.open requires a user gesture, so it is called directly from the click. */
 export function openFile(job: DownloadJob): void {

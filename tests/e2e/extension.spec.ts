@@ -43,6 +43,47 @@ test('detects direct MP4 and WebM, shows the badge, downloads a file', async ({ 
   await page.close();
 });
 
+test('"Clear list" empties the list and badge; new videos still appear; Refresh restores all', async ({ ctx, extId, origin }) => {
+  const page = await ctx.newPage();
+  await page.goto(`${origin}/direct.html`);
+  const tabId = await tabIdOf(ctx, page);
+  await expect.poll(() => badge(ctx, tabId)).toBe('2');
+
+  let popup = await openPopup(ctx, extId, tabId);
+  await expect(popup.getByTestId('video-card')).toHaveCount(2);
+  await popup.screenshot({ path: 'test-results/popup-clear-before.png' });
+  await popup.getByTestId('clear-videos').click();
+  await expect(popup.getByTestId('empty-cleared')).toBeVisible();
+  await popup.screenshot({ path: 'test-results/popup-clear-after.png' });
+  await expect(popup.getByTestId('video-card')).toHaveCount(0);
+  await expect.poll(() => badge(ctx, tabId)).toBe('');
+  await popup.close();
+
+  // Reopening the popup rescans the page; cleared videos stay hidden.
+  popup = await openPopup(ctx, extId, tabId);
+  await expect(popup.getByTestId('empty-cleared')).toBeVisible();
+  await popup.waitForTimeout(800);
+  await expect(popup.getByTestId('video-card')).toHaveCount(0);
+
+  // A video added to the page afterwards does show up.
+  await page.evaluate(() => {
+    const v = document.createElement('video');
+    v.src = 'media/sample.mp4?copy=2';
+    v.title = 'Added later';
+    document.body.append(v);
+  });
+  await expect(popup.getByTestId('video-card')).toHaveCount(1, { timeout: 10_000 });
+  await expect(popup.getByTestId('video-card')).toContainText('Added later');
+  await expect.poll(() => badge(ctx, tabId)).toBe('1');
+
+  // Refresh lists everything again.
+  await popup.getByRole('button', { name: 'Refresh detection' }).first().click();
+  await expect(popup.getByTestId('video-card')).toHaveCount(3, { timeout: 10_000 });
+  await expect.poll(() => badge(ctx, tabId)).toBe('3');
+  await popup.close();
+  await page.close();
+});
+
 test('multiple videos, dynamic insertion, and preview clips are filtered', async ({ ctx, extId, origin }) => {
   const page = await ctx.newPage();
   await page.goto(`${origin}/multiple.html`);

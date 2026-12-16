@@ -4,6 +4,7 @@ import { openExtensionPage } from '../actions';
 
 interface Props {
   scanning: boolean;
+  cleared?: boolean;
   restricted: boolean;
   excluded: boolean;
   onRefresh(): void;
@@ -11,7 +12,7 @@ interface Props {
   onUnexclude(): void;
 }
 
-export function EmptyState({ scanning, restricted, excluded, onRefresh, onScanOnce, onUnexclude }: Props) {
+export function EmptyState({ scanning, cleared, restricted, excluded, onRefresh, onScanOnce, onUnexclude }: Props) {
   if (scanning) {
     return (
       <div className="empty" data-testid="empty-scanning">
@@ -38,6 +39,18 @@ export function EmptyState({ scanning, restricted, excluded, onRefresh, onScanOn
         <div className="empty-actions">
           <button className="btn" onClick={onScanOnce}>Scan this page once</button>
           <button className="btn btn-ghost" onClick={onUnexclude}>Turn detection back on</button>
+        </div>
+      </div>
+    );
+  }
+  if (cleared) {
+    return (
+      <div className="empty" data-testid="empty-cleared">
+        <IconSearch size={26} className="empty-icon" />
+        <p className="empty-title">List cleared</p>
+        <p className="empty-text">New videos on this page will show up here. Press Refresh to list every video again.</p>
+        <div className="empty-actions">
+          <button className="btn" onClick={onRefresh}><IconRefresh size={14} />Refresh detection</button>
         </div>
       </div>
     );

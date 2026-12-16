@@ -5,7 +5,7 @@ import { VideoList } from './components/VideoList';
 import { DownloadQueue } from './components/DownloadQueue';
 import { EmptyState } from './components/EmptyState';
 import { PermissionBanner } from './components/PermissionBanner';
-import { openExtensionPage, openOptions, requestOrigins, startDownload } from './actions';
+import { clearVideos, openExtensionPage, openOptions, requestOrigins, startDownload } from './actions';
 import { applyTheme } from '../ui/theme';
 import { saveSettings } from '../shared/storage';
 import { HELP_URL, PRIVACY_URL } from '../shared/constants';
@@ -16,7 +16,7 @@ import { IconAlert } from '../ui/Icons';
 const BANNER_KEY = 'bannerDismissed';
 
 export function App() {
-  const { tabId, data, error, setError, refresh, reloadAll } = usePopupData();
+  const { tabId, data, setData, error, setError, refresh, reloadAll } = usePopupData();
   const [toast, setToast] = useState<string>();
   const [bannerDismissed, setBannerDismissed] = useState(true);
 
@@ -41,6 +41,16 @@ export function App() {
       setError(undefined);
     } catch (e) {
       setToast((e as { message?: string })?.message ?? 'Download could not start');
+    }
+  };
+
+  const onClearVideos = async () => {
+    if (tabId === undefined) return;
+    try {
+      const tab = await clearVideos(tabId);
+      setData((prev) => (prev ? { ...prev, tab } : prev));
+    } catch (e) {
+      setToast((e as { message?: string })?.message ?? 'The list could not be cleared');
     }
   };
 
@@ -88,10 +98,11 @@ export function App() {
         )}
         {error && <div className="error-box"><IconAlert size={16} /> {error.message}</div>}
         {tab.items.length > 0 && !tab.excluded && !tab.restricted ? (
-          <VideoList videos={tab.items} settings={settings} jobs={jobs} processingAvailable={processingAvailable} onDownload={onDownload} onToast={setToast} />
+          <VideoList videos={tab.items} onClear={() => void onClearVideos()} settings={settings} jobs={jobs} processingAvailable={processingAvailable} onDownload={onDownload} onToast={setToast} />
         ) : (
           <EmptyState
             scanning={tab.scanning}
+            cleared={!!tab.cleared}
             restricted={tab.restricted}
             excluded={tab.excluded}
             onRefresh={() => void refresh()}
