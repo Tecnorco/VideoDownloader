@@ -156,6 +156,30 @@ export async function fetchWithTimeout(url: string, init: RequestInit & { timeou
   }
 }
 
+/**
+ * Fetches the way media players do: without cross-site cookies first. A credentialed request is
+ * rejected by the browser when the server answers `Access-Control-Allow-Origin: *`, which is
+ * how most video CDNs serve playlists. Only when that fails (network/CORS error, 401 or 403)
+ * is the request repeated with cookies, for sites whose media really needs the session.
+ */
+export async function fetchPlayerStyle(url: string, init: RequestInit & { timeoutMs?: number } = {}): Promise<Response> {
+  let first: Response | undefined;
+  let firstError: unknown;
+  try {
+    first = await fetchWithTimeout(url, { ...init, credentials: 'same-origin' });
+    if (first.status !== 401 && first.status !== 403) return first;
+  } catch (e) {
+    if (init.signal?.aborted) throw e;
+    firstError = e;
+  }
+  try {
+    return await fetchWithTimeout(url, { ...init, credentials: 'include' });
+  } catch (e) {
+    if (first) return first;
+    throw firstError ?? e;
+  }
+}
+
 export function resolveUrl(relative: string, base: string): string {
   return new URL(relative.trim(), base).href;
 }

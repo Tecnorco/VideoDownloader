@@ -7,7 +7,7 @@ import { LIMITS } from '../shared/constants';
 import { parseM3u8, type HlsMaster, type HlsMediaPlaylist, HlsParseError } from '../shared/hls-parser';
 import { expandSegments, parseMpd, DashParseError, type DashRepresentation } from '../shared/dash-parser';
 import type { Availability, VideoVariant } from '../shared/types';
-import { fetchWithTimeout, resolutionLabel } from '../shared/utilities';
+import { fetchPlayerStyle, resolutionLabel } from '../shared/utilities';
 import { MIME_TO_CONTAINER } from '../shared/constants';
 import { normalizeMime } from '../shared/url-classifier';
 
@@ -32,7 +32,7 @@ export class FetchError extends Error {
 
 /** Fetch text from the service worker; callers may fall back to the content script on CORS errors. */
 export const backgroundFetchText: TextFetcher = async (url) => {
-  const res = await fetchWithTimeout(url, { credentials: 'include', timeoutMs: LIMITS.manifestFetchTimeoutMs, cache: 'no-store' });
+  const res = await fetchPlayerStyle(url, { timeoutMs: LIMITS.manifestFetchTimeoutMs, cache: 'no-store' });
   if (!res.ok) throw new FetchError(`HTTP ${res.status}`, res.status);
   const text = await res.text();
   return { text, finalUrl: res.url || url };
@@ -232,7 +232,7 @@ export interface ProbeResult {
 /** HEAD request for size/type of a direct file. Best effort – CORS or server policy may block it. */
 export async function probeDirect(url: string): Promise<ProbeResult> {
   try {
-    const res = await fetchWithTimeout(url, { method: 'HEAD', credentials: 'include', timeoutMs: 8000 });
+    const res = await fetchPlayerStyle(url, { method: 'HEAD', timeoutMs: 8000 });
     if (!res.ok) return {};
     const mime = normalizeMime(res.headers.get('content-type'));
     const len = Number(res.headers.get('content-length'));
