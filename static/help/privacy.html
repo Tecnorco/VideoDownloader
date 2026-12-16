@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Framedrop privacy policy</title><link rel="stylesheet" href="help.css"></head>
+<body><main>
+<h1>Privacy policy</h1>
+<p class="muted">Effective December 15, 2026 · Applies to the Framedrop Chrome extension.</p>
+
+<section>
+<h2>Summary</h2>
+<p>Framedrop does not collect, sell, or transmit personal data. It has no servers, no accounts, no analytics and no tracking.</p>
+</section>
+
+<section>
+<h2>What Framedrop reads, and why</h2>
+<ul>
+  <li><strong>Video information on the current page</strong> (video element sources, poster images, page title, and the URLs of media files the page loaded) – to list videos you can download. This stays on your computer and is deleted when you close the tab.</li>
+  <li><strong>Response headers of media requests</strong> (content type and size), only on sites you granted access to – to identify video files and streams. Request and response bodies, cookies and form data are never read.</li>
+  <li><strong>Your settings</strong> – stored with <code>chrome.storage.sync</code>, which Chrome syncs through your own Google account if you have Chrome sync enabled.</li>
+  <li><strong>Your download list</strong> – stored locally (<code>chrome.storage.local</code>) so the queue survives browser restarts. Clear it from the popup at any time.</li>
+</ul>
+</section>
+
+<section>
+<h2>Network requests</h2>
+<p>Framedrop only contacts the servers hosting the media you choose to download (and, to check file size or read a stream manifest, the media URLs detected on the page you are viewing). It never sends page contents, browsing history, or downloaded media to any other server. It loads no remote code; the media processing engine (FFmpeg WebAssembly) is bundled with the extension.</p>
+</section>
+
+<section>
+<h2>Permissions</h2>
+<table>
+  <tr><th>Permission</th><th>Purpose</th></tr>
+  <tr><td>activeTab, scripting</td><td>Scan the current page for videos when you open Framedrop.</td></tr>
+  <tr><td>downloads, downloads.open</td><td>Save files and let you open them / show them in their folder.</td></tr>
+  <tr><td>storage</td><td>Settings, the current tab's detected videos, and the download list.</td></tr>
+  <tr><td>offscreen</td><td>Assemble HLS/DASH streams and run local media processing.</td></tr>
+  <tr><td>notifications</td><td>Tell you when a download completes or fails (can be turned off).</td></tr>
+  <tr><td>webRequest</td><td>Notice media files and stream manifests loaded by pages – only on sites you granted access to.</td></tr>
+  <tr><td>Optional site access</td><td>Requested only when you enable automatic detection or when a stream server requires it. Revocable in Settings.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Children, changes and contact</h2>
+<p>Framedrop is not directed at children and collects no data from anyone. If this policy changes, the new version ships with the extension update and the effective date above changes. Questions can be raised through the extension's support link in the Chrome Web Store listing.</p>
+</section>
+</main></body></html>

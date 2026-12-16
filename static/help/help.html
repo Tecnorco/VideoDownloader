@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Framedrop help</title><link rel="stylesheet" href="help.css"></head>
+<body><main>
+<h1>Framedrop help</h1>
+<p class="muted">Find videos on the page you're viewing and save the ones you're allowed to download.</p>
+
+<section>
+<h2>Getting started</h2>
+<ol>
+  <li>Open a page with a video. If the video only loads when you press play, start it.</li>
+  <li>Click the Framedrop icon. Detected videos are listed with their format, quality and size.</li>
+  <li>Choose a quality (if several are offered) and press <strong>Download</strong>. Downloads continue if you close the popup.</li>
+</ol>
+<p><strong>Automatic detection:</strong> by default Framedrop looks at a page only when you click its icon. To get the badge count without clicking, and to catch streams that players load in the background, press <em>Enable</em> on the banner in the popup (one site) or allow all sites in Settings → Site access.</p>
+</section>
+
+<section>
+<h2>What can be downloaded</h2>
+<table>
+  <tr><th>Media</th><th>Support</th></tr>
+  <tr><td>MP4, WebM, MOV, M4V, OGV files</td><td>Downloaded directly by Chrome (pause/resume supported when the server allows it).</td></tr>
+  <tr><td>HLS (<code>.m3u8</code>) on-demand streams</td><td>Segments are downloaded and joined on your computer. MPEG-TS streams are repackaged to MP4 without quality loss.</td></tr>
+  <tr><td>DASH (<code>.mpd</code>) on-demand streams</td><td>Video and audio tracks are downloaded and merged locally.</td></tr>
+  <tr><td>Encrypted / DRM streams (Widevine, PlayReady, FairPlay, AES-128)</td><td><strong>Not supported, by design.</strong> They are listed under "can't be downloaded".</td></tr>
+  <tr><td>Live streams</td><td>Not supported.</td></tr>
+  <tr><td>Players using <code>blob:</code> URLs</td><td>Supported only when the stream manifest they load can be found – play the video, then press Refresh.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Troubleshooting</h2>
+<ul>
+  <li><strong>No videos found:</strong> play the video for a few seconds and press Refresh. Some sites load videos only on demand.</li>
+  <li><strong>"Link expired" / access refused:</strong> many sites use signed links that expire. Reload the page, play the video, press Refresh and retry.</li>
+  <li><strong>"Allow & retry":</strong> some video servers don't allow extensions to read stream segments. Granting Framedrop access to that server lets it assemble the stream. You can revoke this in Settings.</li>
+  <li><strong>Saved as .ts:</strong> MP4 repackaging failed (unusual codec). VLC and most players play .ts files; you can also try "Convert a file".</li>
+  <li><strong>Large streams:</strong> HLS/DASH downloads are assembled in memory before saving. Very long, high-resolution videos may exceed available memory.</li>
+  <li><strong>Download location:</strong> Chrome only lets extensions save inside your Downloads folder. Choose a sub-folder in Settings, or enable "Ask where to save".</li>
+</ul>
+</section>
+
+<section>
+<h2>Converting and extracting audio</h2>
+<p>Use <em>Convert a file</em> (popup footer) to extract audio (MP3, M4A, Opus, WAV) or convert video (MP4, WebM). Processing runs locally with WebAssembly – files are never uploaded. Re-encoding video is CPU-intensive and can be slower than real time; files up to about 900 MB are supported.</p>
+</section>
+
+<section>
+<h2>Responsible use</h2>
+<p>Framedrop is intended for personal copies of content you own, public-domain or openly licensed works, and videos you have permission to download. It does not bypass DRM, encryption, paywalls or logins. Respect creators and each website's terms of service.</p>
+<p><a href="privacy.html">Privacy policy</a></p>
+</section>
+</main></body></html>

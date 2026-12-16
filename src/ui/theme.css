@@ -1,0 +1,123 @@
+/* Shared design tokens for popup, settings and processing pages. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f1f3f5;
+  --border: #e3e6ea;
+  --border-strong: #cfd4da;
+  --text: #1c1f23;
+  --text-2: #5b636d;
+  --text-3: #8a929b;
+  --accent: #1a73e8;
+  --accent-hover: #1765cc;
+  --accent-soft: #e8f0fe;
+  --on-accent: #ffffff;
+  --success: #188038;
+  --success-soft: #e6f4ea;
+  --warning: #b06000;
+  --warning-soft: #fef7e0;
+  --danger: #c5221f;
+  --danger-soft: #fce8e6;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #17191c;
+    --surface: #202327;
+    --surface-2: #2a2e33;
+    --border: #33383e;
+    --border-strong: #454b52;
+    --text: #e8eaed;
+    --text-2: #a9b0b8;
+    --text-3: #7d858e;
+    --accent: #8ab4f8;
+    --accent-hover: #a8c7fa;
+    --accent-soft: #23324a;
+    --on-accent: #0b1a33;
+    --success: #81c995;
+    --success-soft: #1e3427;
+    --warning: #fdd663;
+    --warning-soft: #3a3220;
+    --danger: #f28b82;
+    --danger-soft: #3d2423;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #17191c;
+  --surface: #202327;
+  --surface-2: #2a2e33;
+  --border: #33383e;
+  --border-strong: #454b52;
+  --text: #e8eaed;
+  --text-2: #a9b0b8;
+  --text-3: #7d858e;
+  --accent: #8ab4f8;
+  --accent-hover: #a8c7fa;
+  --accent-soft: #23324a;
+  --on-accent: #0b1a33;
+  --success: #81c995;
+  --success-soft: #1e3427;
+  --warning: #fdd663;
+  --warning-soft: #3a3220;
+  --danger: #f28b82;
+  --danger-soft: #3d2423;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font: 13px/1.4 var(--font);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 30px; padding: 0 12px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+  cursor: pointer; white-space: nowrap; font-weight: 500; transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-2); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-ghost { border-color: transparent; background: transparent; }
+.btn-ghost:hover:not(:disabled) { background: var(--surface-2); }
+.btn-sm { height: 26px; padding: 0 9px; font-size: 12px; }
+.btn-icon { width: 30px; padding: 0; }
+.btn-icon.btn-sm { width: 26px; }
+.btn-danger { color: var(--danger); }
+
+.chip {
+  display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 4px;
+  font-size: 10.5px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase;
+  background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border);
+}
+.chip-accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+
+.spin { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+select.select {
+  height: 30px; padding: 0 26px 0 9px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238a929b' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 9px center;
+  appearance: none; cursor: pointer; min-width: 0;
+}
+input.input { height: 32px; padding: 0 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--surface); }

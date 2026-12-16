@@ -1,0 +1,25 @@
+.dropzone { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px; border: 2px dashed var(--border-strong); border-radius: 12px; color: var(--text-2); cursor: pointer; text-align: center; }
+.dropzone.drag { border-color: var(--accent); background: var(--accent-soft); }
+.dropzone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.dropzone strong { color: var(--text); }
+.ops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 14px; }
+.op { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface); cursor: pointer; text-align: left; }
+.op span { font-size: 12px; color: var(--text-2); }
+.op svg { color: var(--text-2); }
+.op.on { border-color: var(--accent); background: var(--accent-soft); }
+.op.on svg { color: var(--accent); }
+.opts { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+.opts label { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--text-2); }
+.opts .select { min-width: 180px; }
+.run-row { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
+.run-progress { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; }
+.progress { height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.progress-bar { height: 100%; background: var(--success); transition: width .3s; }
+.result { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 10px 12px; border-radius: 10px; }
+.result span { flex: 1; }
+.result.ok { background: var(--success-soft); color: var(--text); }
+.result.ok svg { color: var(--success); }
+.result.bad { background: var(--danger-soft); color: var(--danger); }
+.warn-text { color: var(--warning); font-size: 12.5px; margin: 8px 0 0; }
+.log { margin-top: 14px; }
+.log pre { max-height: 220px; overflow: auto; font-size: 11px; background: var(--surface-2); padding: 10px; border-radius: 8px; white-space: pre-wrap; }
